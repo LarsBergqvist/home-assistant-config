@@ -1,14 +1,5 @@
-- platform: mjpeg
-  mjpeg_url: http://192.168.1.17:8081
-  name: outdoor2
+- platform: generic
+  name: outdoor_cam1
+  stream_source: http://192.168.1.17:8081
   username: !secret motion_user
   password: !secret motion_pwd
-- platform: mjpeg
-  mjpeg_url: http://192.168.1.124:8081
-  name: motioneye
-- platform: mjpeg
-  mjpeg_url: http://192.168.1.124:8082
-  name: motioneye2
-- platform: mjpeg
-  mjpeg_url: http://192.168.1.124:8084
-  name: motioneye4

@@ -1,96 +1,79 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
 homeassistant:
   name: Hemma
-  latitude: !secret latitude
-  longitude: !secret longitude
   elevation: 38
   unit_system: metric
   time_zone: Europe/Stockholm
   customize: !include customization.yaml
-  whitelist_external_dirs:
-    - /tmp
 
-config:
-
-mobile_app:
-
-map:
-
-system_health:
-
+# Load frontend themes from the themes folder
 frontend:
-#  themes: !include themes.yaml
-
-http:
-#   ssl_certificate: !secret ssl_certificate
-#   ssl_key: !secret ssl_key
-#   base_url: !secret base_url
-#   ip_ban_enabled: true
-#   login_attempts_threshold: 4
-
-# purge db after 3 days. problems with sqlite
-recorder:
-  purge_interval: 1
-  purge_keep_days: 3
-
-# Squeezebox
-# media_player: !include media_players.yaml
-
-light: !include lights.yaml
-#light:
-#  - platform: hue
-#    host: 192.168.1.232
-
-logger:
-  default: error
-  logs:
-    homeassistant.components.media_player: critical
-    urllib3.connectionpool: error
-
-# Allows you to issue voice commands from the frontend in enabled browsers
-conversation:
-
-# Enables support for tracking state changes over time.
-history:
-
-# View all events in a logbook
-logbook:
-
-# Track the sun
-sun:
-
-# Moon
-sensor moon:
-  - platform: moon
-
-sensor: !include sensors.yaml
-
-mqtt:
-  broker: 192.168.1.16
-  port: 1883
-  client_id: hassbian
-  keepalive: 60
-  switch: !include mqtt-switches.yaml
-  sensor: !include mqtt-sensors.yaml
-
-# device_tracker: !include device_trackers.yaml
-
-switch: !include switches.yaml
-
-camera: !include cameras.yaml
-
-group: !include groups.yaml
+  themes: !include_dir_merge_named themes
 
 automation: !include automations.yaml
-
+script: !include scripts.yaml
 scene: !include scenes.yaml
+switch: !include switches.yaml
 
-discovery:
+#sensor: !include sensors.yaml
+template:
+- sensor:
+  - default_entity_id: sensor.altandorr_state
+    icon: '{% if is_state("binary_sensor.altandorr", "on") %}mdi:door-open{% else
+      %}mdi:door-closed{% endif %}'
+    name: Back door state
+    state: '{% if is_state("binary_sensor.altandorr", "on") %}Open{% else %}Closed{%
+      endif %}'
+- sensor:
+  - default_entity_id: sensor.door_last_opened
+    icon: mdi:glassdoor
+    name: Front door last opened
+    state: '{{ as_timestamp(states.sensor.front_door_opened.last_changed) | timestamp_custom("%a
+      %H:%M", True) }}'
+- sensor:
+  - default_entity_id: sensor.porch_last_motion
+    icon: mdi:walk
+    name: Porch last motion
+    state: '{{ as_timestamp(states.sensor.porch_motion.last_changed) | timestamp_custom("%a
+      %H:%M", True) }}'
+- sensor:
+  - default_entity_id: sensor.back_porch_last_motion
+    icon: mdi:walk
+    name: B.porch last motion
+    state: '{{ as_timestamp(states.sensor.back_porch_motion.last_changed) | timestamp_custom("%a
+      %H:%M", True) }}'
+- sensor:
+  - default_entity_id: sensor.day_night
+    icon: '{% if is_state("sun.sun", "above_horizon") %}mdi:weather-sunny{% else %}mdi:weather-night{%
+      endif %}'
+    name: Day/Night
+    state: '{% if is_state("sun.sun", "above_horizon") %}Day{% else %}Night{% endif
+      %}'
+- sensor:
+  - default_entity_id: sensor.sunset
+    icon: mdi:weather-sunset-down
+    name: Next sunset
+    state: '{{ as_timestamp(states.sun.sun.attributes.next_setting) | timestamp_custom("%a
+      %H:%M", True) }}'
+- sensor:
+  - default_entity_id: sensor.sunrise
+    icon: mdi:weather-sunset-up
+    name: Next sunrise
+    state: '{{ as_timestamp(states.sun.sun.attributes.next_rising) | timestamp_custom("%a
+      %H:%M", True) }}'
 
-#ios:
 
-verisure:
-  username: !secret vrname
-  password: !secret vrpwd
+
+
+
+mqtt:
+  sensor: !include mqtt-sensors.yaml
+  switch: !include mqtt-switches.yaml
+  
+scene: !include scenes.yaml
 
 input_boolean:
   do_notify_on_porch_motion:
@@ -102,12 +85,9 @@ input_boolean:
   do_movie_time:
     name: Movie time on
     initial: off
+  
 
-speedtestdotnet:
-  scan_interval:
-    hours: 1
-  monitored_conditions:
-    - ping
-    - download
-    - upload
+  
+
+ 
 

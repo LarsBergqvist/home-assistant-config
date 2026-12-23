@@ -67,23 +67,14 @@
 - name: rpi2_memory_usage
   state_topic: "Home/RPI2/MemoryUsagePercent"
   unit_of_measurement: "%"
-- name: rpi32_temperature
-  state_topic: "Home/RPI32/Temp"
+- name: rpi5_temperature
+  state_topic: "Home/Rpi5/Temp"
   unit_of_measurement: "°C"
-- name: rpi32_cpu_usage
-  state_topic: "Home/RPI32/CpuUsagePercent"
+- name: rpi5_cpu_usage
+  state_topic: "Home/Rpi5/CpuUsagePercent"
   unit_of_measurement: "%"
-- name: rpi32_memory_usage
-  state_topic: "Home/RPI32/MemoryUsagePercent"
-  unit_of_measurement: "%"
-- name: hassbian_temperature
-  state_topic: "Home/Hassbian/Temp"
-  unit_of_measurement: "°C"
-- name: hassbian_cpu_usage
-  state_topic: "Home/Hassbian/CpuUsagePercent"
-  unit_of_measurement: "%"
-- name: hassbian_memory_usage
-  state_topic: "Home/Hassbian/MemoryUsagePercent"
+- name: rpi5_memory_usage
+  state_topic: "Home/Rpi5/MemoryUsagePercent"
   unit_of_measurement: "%"
 
 # event sensors
