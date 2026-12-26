@@ -46,9 +46,6 @@
   unit_of_measurement: "%"
 
 # computer sensors
-- name: rpi2_downloadspeed
-  state_topic: "Home/RPI2/DownloadSpeed"
-  unit_of_measurement: "Mbit/s"
 - name: rpi3_temperature
   state_topic: "Home/RPI3/Temp"
   unit_of_measurement: "°C"

@@ -15,10 +15,11 @@ frontend:
 
 automation: !include automations.yaml
 script: !include scripts.yaml
-scene: !include scenes.yaml
 switch: !include switches.yaml
 
-#sensor: !include sensors.yaml
+recorder:
+  purge_keep_days: 5
+  
 template:
 - sensor:
   - default_entity_id: sensor.altandorr_state

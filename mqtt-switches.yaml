@@ -5,6 +5,6 @@
 - unique_id: Telldus2
   name: "Telldus 2"
   command_topic: "Telldus/Outlet/15"
-- unique_id: AquariumLight
-  name: "Aquarium light"
+- unique_id: Telldus3
+  name: "Telldus 3"
   command_topic: "Telldus/Outlet/14"
