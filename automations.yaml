@@ -1,73 +1,73 @@
-- id: '1743098318439'
-  alias: Tänd fönsterlampor när solen går ner
-  description: ''
-  triggers:
-  - trigger: sun
-    event: sunset
-    offset: 0
-  conditions:
-  - condition: time
-    before: '21:55:00'
-  actions:
-  - action: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.window_lights_downstairs
-  - action: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.window_lights_upstairs
-  mode: single
-- id: '1743098410908'
-  alias: Släck fönsterlampor på kvällen
-  description: ''
-  triggers:
-  - trigger: time
-    at: '22:00:00'
-  conditions: []
-  actions:
-  - action: switch.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.window_lights_downstairs
-  - action: switch.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.window_lights_upstairs
-  - action: switch.turn_off
-    metadata: {}
-    target:
-      entity_id: switch.telldus_2
-  mode: single
-- id: '1743393287949'
-  alias: Odling ljus på
-  description: ''
-  triggers:
-  - trigger: time
-    at: 08:00:00
-  conditions: []
-  actions:
-  - action: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.aquarium_light
-  mode: single
-- id: '1743393397714'
-  alias: Odling ljus av
-  description: ''
-  triggers:
-  - trigger: time
-    at: '20:00:00'
-  conditions: []
-  actions:
-  - action: switch.turn_off
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.aquarium_light
-  mode: single
+# - id: '1743098318439'
+#   alias: Tänd fönsterlampor när solen går ner
+#   description: ''
+#   triggers:
+#   - trigger: sun
+#     event: sunset
+#     offset: 0
+#   conditions:
+#   - condition: time
+#     before: '21:55:00'
+#   actions:
+#   - action: switch.turn_on
+#     metadata: {}
+#     data: {}
+#     target:
+#       entity_id: switch.window_lights_downstairs
+#   - action: switch.turn_on
+#     metadata: {}
+#     data: {}
+#     target:
+#       entity_id: switch.window_lights_upstairs
+#   mode: single
+# - id: '1743098410908'
+#   alias: Släck fönsterlampor på kvällen
+#   description: ''
+#   triggers:
+#   - trigger: time
+#     at: '22:00:00'
+#   conditions: []
+#   actions:
+#   - action: switch.turn_off
+#     metadata: {}
+#     data: {}
+#     target:
+#       entity_id: switch.window_lights_downstairs
+#   - action: switch.turn_off
+#     metadata: {}
+#     data: {}
+#     target:
+#       entity_id: switch.window_lights_upstairs
+#   - action: switch.turn_off
+#     metadata: {}
+#     target:
+#       entity_id: switch.telldus_2
+#   mode: single
+# - id: '1743393287949'
+#   alias: Odling ljus på
+#   description: ''
+#   triggers:
+#   - trigger: time
+#     at: 08:00:00
+#   conditions: []
+#   actions:
+#   - action: switch.turn_on
+#     metadata: {}
+#     data: {}
+#     target:
+#       entity_id: switch.aquarium_light
+#   mode: single
+# - id: '1743393397714'
+#   alias: Odling ljus av
+#   description: ''
+#   triggers:
+#   - trigger: time
+#     at: '20:00:00'
+#   conditions: []
+#   actions:
+#   - action: switch.turn_off
+#     metadata: {}
+#     data: {}
+#     target:
+#       entity_id: switch.aquarium_light
+#   mode: single

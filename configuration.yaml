@@ -67,9 +67,6 @@ template:
       %H:%M", True) }}'
 
 
-
-
-
 mqtt:
   sensor: !include mqtt-sensors.yaml
   switch: !include mqtt-switches.yaml
